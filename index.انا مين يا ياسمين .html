@@ -1,0 +1,96 @@
+<!DOCTYPE html><html lang="ar">
+<head>
+  <meta charset="UTF-8">
+  <title>انا مين يا ياسمين</title>
+  <style>
+    body { font-family: Arial, sans-serif; direction: rtl; text-align: center; background: #fdf6f6; }
+    .question { font-size: 22px; margin: 20px 0; }
+    .options button { display: block; margin: 8px auto; padding: 10px 20px; font-size: 18px; cursor: pointer; border-radius: 10px; border: none; background: #eee; transition: 0.3s; }
+    .options button:hover { background: #ddd; }
+    .correct { background: #4CAF50 !important; color: #fff; }
+    .wrong { background: #f44336 !important; color: #fff; }
+    #result { font-size: 24px; margin-top: 30px; font-weight: bold; }
+    #motivation { font-size: 20px; margin-top: 20px; color: #ff6600; font-weight: bold; animation: fadeIn 1s; }
+    #gift-box { margin: 20px auto; padding: 30px; border: 3px solid #000; border-radius: 20px; width: 300px; background: #fffae5; box-shadow: 0 0 15px rgba(0,0,0,0.3); font-size: 20px; }
+    @keyframes fadeIn { from {opacity: 0;} to {opacity: 1;} }
+  </style>
+</head>
+<body>
+  <h1>لعبة: انا مين يا ياسمين ❤️</h1>
+  <div id="quiz"></div>
+  <div id="motivation"></div>
+  <div id="result"></div>  <script>
+    const questions = [
+      {q: "ما اسمي؟", options: ["ابراهيم","المهندس","احمد","السيد"], correct: 1},
+      {q: "في أي عام كانت الحرب العالمية الأولى؟", options: ["1920","1950","2005","1000"], correct: 0},
+      {q: "من حصل على كأس العالم 2005؟", options: ["مصر","الجابون","بايرن ميونخ","محدش"], correct: 3},
+      {q: "تم فتح مصر في عهد؟", options: ["كاظم الساهر","نيوتن","احمد عز","عمرو بن العاص"], correct: 3},
+      {q: "في أي عام كانت كرونا؟", options: ["2006","1896","2020","2019"], correct: 3},
+      {q: "أكتر حيوان أنا بحبه؟", options: ["القطه","القطه","القطه","القطه"], correct: 0},
+      {q: "يطلق على صوت القطة؟", options: ["قرير","سهيل","نهيل","منديل"], correct: 0},
+      {q: "في أي عام تخرجت من الصف الثالث الثانوي؟", options: ["2027","2023","2025","2020"], correct: 1},
+      {q: "هذه الأغنية: ونندم على العشرة الغالية – لمين؟", options: ["عمرو دياب","محمد فؤاد","سيد معوض","حسني عبد ربه"], correct: 0},
+      {q: "من أحسن فنان رسمي في التاريخ؟", options: ["دافنجي","ويل سميث","ياسمين","اندر تيكر"], correct: 2}
+    ];
+
+    const motivations = [
+      "كملي يا ياسو هانت اهي ✨",
+      "شغلي مخك عشان تعرفي انا مين 🧠",
+      "يلا يا بطلة، قربتي توصلي 🏆",
+      "مافيش حد قدك يا ياسمين 💖",
+      "اللعبة دي معمولة مخصوص ليكي 😉"
+    ];
+
+    let currentQ = 0;
+    let score = 0;
+
+    function showQuestion() {
+      if (currentQ < questions.length) {
+        let q = questions[currentQ];
+        let html = `<div class='question'>${q.q}</div><div class='options'>`;
+        q.options.forEach((opt, i) => {
+          html += `<button onclick='checkAnswer(${i})'>${opt}</button>`;
+        });
+        html += `</div>`;
+        document.getElementById("quiz").innerHTML = html;
+
+        if (currentQ > 0 && currentQ % 2 === 0) {
+          let msg = motivations[(currentQ/2 -1) % motivations.length];
+          document.getElementById("motivation").innerText = msg;
+        } else {
+          document.getElementById("motivation").innerText = "";
+        }
+      } else {
+        finishQuiz();
+      }
+    }
+
+    function checkAnswer(i) {
+      let q = questions[currentQ];
+      let buttons = document.querySelectorAll(".options button");
+
+      if (i === q.correct) {
+        buttons[i].classList.add("correct");
+        score++;
+      } else {
+        buttons[i].classList.add("wrong");
+        buttons[q.correct].classList.add("correct");
+      }
+
+      setTimeout(() => { currentQ++; showQuestion(); }, 1000);
+    }
+
+    function finishQuiz() {
+      document.getElementById("quiz").innerHTML = "";
+      document.getElementById("motivation").innerText = "";
+
+      if (score >= 5) {
+        document.getElementById("result").innerHTML = `واو 👏<div id='gift-box'>🎁<br>المهندس يشكرك على تضيع وقتك 🤝</div>`;
+      } else {
+        document.getElementById("result").innerText = "ذاكري وتعالي 📚";
+      }
+    }
+
+    showQuestion();
+  </script></body>
+</html>
